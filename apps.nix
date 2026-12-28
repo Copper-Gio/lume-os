@@ -11,7 +11,7 @@
     wantedBy = [ "multi-user.target" ];
     after  = [ "network-online.target" ];
     wants  = [ "network-online.target" ];
-    conditionPathExists = "!/var/lib/lume-setup-done";
+    unitConfig.ConditionPathExists = "!/var/lib/lume-setup-done";
     path = [ pkgs.flatpak ];
     serviceConfig.Type = "oneshot";
     script = ''

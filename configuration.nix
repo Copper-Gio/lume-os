@@ -23,4 +23,13 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   system.stateVersion = "26.11";
+
+  nix.settings.substituters = [
+    "https://cache.nixos.org"
+    "https://lume-os.cachix.org"
+  ];
+  nix.settings.trusted-public-keys = [
+    "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+    "lume-os.cachix.org-1:+of8xA2vrRSmyeBpUP+5ZPuW7X8hTtimt4trVHBEnNY="
+  ];
 }

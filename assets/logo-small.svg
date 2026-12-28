@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="LUME logo small">
+  <title>LUME — small variant</title>
+  <defs>
+    <linearGradient id="s-cone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#35e0f7"/>
+      <stop offset="0.6" stop-color="#5f7cf9"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="s-spark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#35e0f7"/>
+    </linearGradient>
+    <linearGradient id="s-base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#223354"/>
+      <stop offset="1" stop-color="#0e1a30"/>
+    </linearGradient>
+  </defs>
+  <path d="M132 295 L132 330 A68 26 0 0 0 268 330 L268 295 Z" fill="url(#s-base)"/>
+  <ellipse cx="200" cy="295" rx="68" ry="26" fill="#26365a"/>
+  <ellipse cx="200" cy="295" rx="61" ry="21" fill="none" stroke="#cfd8e6" stroke-width="3" opacity="0.9"/>
+  <circle cx="200" cy="341" r="5" fill="#35e0f7"/>
+  <path d="M200 275 L206.6 288.4 L222 295 L206.6 301.6 L200 315 L193.4 301.6 L178 295 L193.4 288.4 Z" fill="url(#s-spark)"/>
+  <circle cx="200" cy="295" r="4.5" fill="#ffffff"/>
+  <path d="M118 62 L178 295 L222 295 L282 62 Z" fill="url(#s-cone)"/>
+  <path d="M118 62 L178 295" fill="none" stroke="#bff7ff" stroke-width="2.5" opacity="0.6"/>
+  <path d="M282 62 L222 295" fill="none" stroke="#bff7ff" stroke-width="2.5" opacity="0.6"/>
+  <ellipse cx="200" cy="62" rx="82" ry="20" fill="#2fd4e8"/>
+  <ellipse cx="200" cy="62" rx="73" ry="15" fill="#45e6fa"/>
+  <ellipse cx="200" cy="62" rx="73" ry="15" fill="none" stroke="#c9f9ff" stroke-width="4"/>
+  <path d="M182 122 L182 178 L224 150 Z" fill="#7df3ff"/>
+  <path d="M189.7 137.4 L189.7 162.6 L208.6 150 Z" fill="#eaffff"/>
+  <path d="M182 122 L182 178 L224 150 Z" fill="none" stroke="#0a0f1e" stroke-width="2.5" stroke-linejoin="miter" opacity="0.55"/>
+</svg>

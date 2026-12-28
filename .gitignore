@@ -1,0 +1,14 @@
+# Nix
+result
+result-*
+.direnv/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Build / immagini locali
+*.img
+*.iso

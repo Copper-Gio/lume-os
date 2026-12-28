@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="LUME OS icon">
+  <title>LUME — OS icon</title>
+  <defs>
+    <linearGradient id="i-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a4a"/>
+      <stop offset="1" stop-color="#0a1220"/>
+    </linearGradient>
+    <radialGradient id="i-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#35e0f7" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#35e0f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="i-cone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#35e0f7"/>
+      <stop offset="0.55" stop-color="#5f7cf9"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="i-spark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#35e0f7"/>
+    </linearGradient>
+    <linearGradient id="i-base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#223354"/>
+      <stop offset="1" stop-color="#0e1a30"/>
+    </linearGradient>
+    <linearGradient id="i-holo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7df3ff"/>
+      <stop offset="0.5" stop-color="#4f8df7"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="i-core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#eaffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#eaffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="i-soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="i-glowf" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- sfondo rounded-square -->
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#i-bg)"/>
+  <!-- bordo luminoso interno -->
+  <rect x="1.5" y="1.5" width="509" height="509" rx="114.5" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="3"/>
+  <!-- alone ambientale dietro il marchio -->
+  <circle cx="256" cy="300" r="170" fill="url(#i-glow)"/>
+
+  <!-- marchio (geometria del logo, ricomposta e centrata) -->
+  <g transform="translate(256,258) scale(1.12) translate(-200,-199)">
+    <!-- ombra a terra -->
+    <ellipse cx="200" cy="352" rx="82" ry="14" fill="#000000" opacity="0.35" filter="url(#i-soft)"/>
+    <!-- disco -->
+    <path d="M132 295 L132 330 A68 26 0 0 0 268 330 L268 295 Z" fill="url(#i-base)"/>
+    <ellipse cx="200" cy="295" rx="68" ry="26" fill="#26365a"/>
+    <ellipse cx="200" cy="295" rx="61" ry="21" fill="none" stroke="#cfd8e6" stroke-width="2.5" opacity="0.9"/>
+    <circle cx="200" cy="341" r="4" fill="#35e0f7"/>
+    <!-- stella-sorgente + nucleo -->
+    <path d="M200 275 L206.6 288.4 L222 295 L206.6 301.6 L200 315 L193.4 301.6 L178 295 L193.4 288.4 Z" fill="url(#i-spark)"/>
+    <circle cx="200" cy="295" r="4" fill="#ffffff" filter="url(#i-glowf)"/>
+    <!-- fascio -->
+    <path d="M118 62 L178 295 L222 295 L282 62 Z" fill="url(#i-cone)"/>
+    <ellipse cx="200" cy="68" rx="72" ry="13" fill="#083a4d" opacity="0.28"/>
+    <path d="M118 62 L178 295" fill="none" stroke="#bff7ff" stroke-width="2" opacity="0.55"/>
+    <path d="M282 62 L222 295" fill="none" stroke="#bff7ff" stroke-width="2" opacity="0.55"/>
+    <!-- rim superiore -->
+    <ellipse cx="200" cy="62" rx="82" ry="20" fill="#2fd4e8"/>
+    <ellipse cx="200" cy="62" rx="73" ry="15" fill="#45e6fa"/>
+    <ellipse cx="200" cy="62" rx="73" ry="15" fill="none" stroke="#c9f9ff" stroke-width="3.5"/>
+    <!-- raggi di emissione -->
+    <path d="M178 295 L148 180" stroke="#9ff6ff" stroke-width="1.6" opacity="0.4" stroke-linecap="round"/>
+    <path d="M222 295 L252 180" stroke="#9ff6ff" stroke-width="1.6" opacity="0.4" stroke-linecap="round"/>
+    <!-- play olografico (statico, niente scanline per nitidezza) -->
+    <path d="M178.5 115 L178.5 185 L231 150 Z" fill="#0a0f1e" opacity="0.45" filter="url(#i-soft)"/>
+    <g filter="url(#i-glowf)">
+      <path d="M182 122 L182 178 L224 150 Z" fill="url(#i-holo)" opacity="0.9"/>
+      <circle cx="196" cy="150" r="18" fill="url(#i-core)"/>
+      <path d="M182 122 L182 178 L224 150 Z" fill="none" stroke="#7df3ff" stroke-width="2" stroke-linejoin="miter" opacity="0.95"/>
+    </g>
+  </g>
+</svg>

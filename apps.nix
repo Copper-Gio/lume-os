@@ -17,10 +17,11 @@
     script = ''
       flatpak remote-add --if-not-exists flathub \
         https://dl.flathub.org/repo/flathub.flatpakrepo
-      flatpak install -y --noninteractive flathub io.moonfin.moonfin           || echo "WARN: Moonfin"
+
+      flatpak install -y --noninteractive flathub io.github.kolunmi.Bazaar     || echo "WARN: Bazaar"
       flatpak install -y --noninteractive flathub com.github.tchx84.Flatseal   || echo "WARN: Flatseal"
       flatpak install -y --noninteractive flathub io.github.flattool.Warehouse || echo "WARN: Warehouse"
-      flatpak install -y --noninteractive flathub io.github.bazaar.Bazaar      || echo "WARN: Bazaar (verifica ID)"
+      flatpak install -y --noninteractive flathub io.moonfin.moonfin           || echo "WARN: Moonfin"
       touch /var/lib/lume-setup-done
     '';
   };

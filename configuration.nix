@@ -5,7 +5,7 @@
 {
   imports = [ ./hardware.nix ./desktop.nix ./apps.nix ];
 
-  networking.hostName = "mansarda";
+  networking.hostName = "lume-os";
 
   users.users.tvuser = {
     isNormalUser = true;

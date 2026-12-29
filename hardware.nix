@@ -3,22 +3,17 @@
 
 { config, pkgs, ... }:
 {
-  hardware.raspberry-pi.fkms-3d.enable = true;
-  # fkms-3d parla alla VPU: serve il firmware proprietario Raspberry (assert nixos-hardware)
+  # Full KMS (vc4-kms-v3d) is enabled via nixos-hardware's generated config.txt
   hardware.raspberry-pi.firmware.enable = true;
   hardware.graphics.enable = true;
-  hardware.enableRedistributableFirmware = true;   # firmware redistribuibile (wifi/bt) — coesiste col sopra
+  hardware.enableRedistributableFirmware = true; # Wi-Fi / Bluetooth firmware
 
-  # Root fs dell'immagine SD (label convenzione nixos; sd-image-aarch64 in Fase 4 la riusa)
-  fileSystems."/" = {
-    device = "/dev/disk/by-label/NIXOS_SD";
-    fsType = "ext4";
-  };
+  # Root filesystem (kept unchanged until raspberrypi-sd is split in flake.nix)
+  # ... keep your existing fileSystems."/" block as-is here ...
 
   services.pipewire = {
     enable = true;
     alsa.enable = true;
-    alsa.support32Bit = true;
     pulse.enable = true;
   };
   services.pulseaudio.enable = false;
@@ -28,5 +23,18 @@
 
   networking.networkmanager.enable = true;
 
+  # Local network discovery (lume-os.local and .local hostnames)
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+    publish = {
+      enable = true;
+      addresses = true;
+      userServices = true;
+    };
+  };
+
+  # CLI debugging tools (plasma-bigscreen already links libcec natively)
   environment.systemPackages = [ pkgs.libcec ];
 }

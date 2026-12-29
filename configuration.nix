@@ -3,33 +3,56 @@
 
 { config, pkgs, ... }:
 {
-  imports = [ ./hardware.nix ./desktop.nix ./apps.nix ];
-
+  imports = [
+    ./hardware.nix
+    ./desktop.nix
+    ./apps.nix
+  ];
+  # Hostname
   networking.hostName = "lume-os";
 
+  # User account
   users.users.tvuser = {
     isNormalUser = true;
-    description = "Utente Media Center";
-    extraGroups = [ "wheel" "video" "audio" "input" ];
-    initialPassword = "changeme";   # TEMPORANEO: l'OOBE la sostituirà
+    description = "Media Center User";
+    extraGroups = [ "wheel" "video" "audio" "input" "networkmanager" ];
+    initialPassword = "changeme"; # Temporary: will be replaced by the OOBE
   };
 
-  # TEMPORANEI: diventeranno scelta al primo avvio (OOBE)
+  # Localization (temporary defaults until configured by the OOBE)
   i18n.defaultLocale = "it_IT.UTF-8";
   console.keyMap = "it";
   time.timeZone = "Europe/Rome";
 
-  services.openssh.enable = true;  # Fase 1: attivo per test
+  # Remote access (enabled temporarily for Phase 1 testing)
+  services.openssh.enable = true;
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  # Nix & binary caches
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    substituters = [
+      "https://cache.nixos.org"
+      "https://lume-os.cachix.org"
+    ];
+    trusted-public-keys = [
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "lume-os.cachix.org-1:+of8xA2vrRSmyeBpUP+5ZPuW7X8hTtimt4trVHBEnNY="
+    ];
+  };
+
+  # Storage management & generation limits (SD card)
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+  };
+  nix.optimise.automatic = true;
+
+  # nix-collect-garbage filters by age, not count; prune by count first
+  systemd.services.nix-gc.preStart = ''
+    ${config.nix.package}/bin/nix-env --profile /nix/var/nix/profiles/system --delete-generations +3
+  '';
+
+  boot.loader.generic-extlinux-compatible.configurationLimit = 3;
+
   system.stateVersion = "26.11";
-
-  nix.settings.substituters = [
-    "https://cache.nixos.org"
-    "https://lume-os.cachix.org"
-  ];
-  nix.settings.trusted-public-keys = [
-    "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-    "lume-os.cachix.org-1:+of8xA2vrRSmyeBpUP+5ZPuW7X8hTtimt4trVHBEnNY="
-  ];
 }

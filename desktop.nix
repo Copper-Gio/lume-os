@@ -12,7 +12,7 @@
   services.desktopManager.plasma6.enable = true;
   environment.systemPackages = [ pkgs.kdePackages.plasma-bigscreen ];
 
-  # Nome sessione da verificare sul Pi con:
-  #   ls /run/current-system/sw/share/wayland-sessions/
-  services.displayManager.sddm.settings.Autologin.Session = "plasma-bigscreen-wayland";
+  # Registra la sessione Bigscreen e la usa per l'autologin
+  services.displayManager.sessionPackages = [ pkgs.kdePackages.plasma-bigscreen ];
+  services.displayManager.defaultSession = "plasma-bigscreen-wayland";
 }

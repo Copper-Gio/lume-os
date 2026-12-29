@@ -10,23 +10,16 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04-arm          # runner ARM64 NATIVO (no qemu)
+    runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v4
 
-      # installa Nix con flakes abilitati
       - uses: DeterminateSystems/nix-installer-action@main
 
-      # configura Cachix: substituter + signing key + CLI
       - uses: cachix/cachix-action@v15
         with:
           name: lume-os
           authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
 
-      # builda il system closure (popola la cache di tutti i pacchetti)
       - name: Build NixOS system
         run: nix build .#nixosConfigurations.raspberrypi.config.system.build.toplevel
-
-      # spingi i nuovi store path nella cache
-      - name: Push to Cachix
-        run: cachix push lume-os result

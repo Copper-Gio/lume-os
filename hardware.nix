@@ -8,8 +8,11 @@
   hardware.graphics.enable = true;
   hardware.enableRedistributableFirmware = true; # Wi-Fi / Bluetooth firmware
 
-  # Root filesystem (kept unchanged until raspberrypi-sd is split in flake.nix)
-  # ... keep your existing fileSystems."/" block as-is here ...
+  # Root filesystem (kept until raspberrypi-sd is split in flake.nix)
+  fileSystems."/" = {
+    device = "/dev/disk/by-label/NIXOS_SD";
+    fsType = "ext4";
+  };
 
   services.pipewire = {
     enable = true;
@@ -28,10 +31,10 @@
     enable = true;
     nssmdns4 = true;
     openFirewall = true;
-    publish = {
-      enable = true;
-      addresses = true;
-      userServices = true;
+    settings.publish = {
+      disable-publishing = false;
+      disable-user-service-publishing = false;
+      publish-addresses = true;
     };
   };
 
